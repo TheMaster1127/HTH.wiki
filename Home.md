@@ -2116,8 +2116,6 @@ The `getDataFromEndpoint` function provides a convenient way to interact with ba
 
 ---
 
-[Go back](#features)
-
 ### isMobileDevice <a id="ismobiledevice"></a>
 
 [Go back](#features)
