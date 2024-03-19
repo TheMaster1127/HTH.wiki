@@ -160,7 +160,7 @@ Explore the various features offered by the HTH programming language in this sec
 19. [Loop](#loop)
 20. [Loop, Parse](#loop-parse)
 21. [Variables and Arrays](#variablesandarrays)
-22. [Run](#run)
+22. [Run and Reload](#run-and-reload)
 23. [#Include](#include)
 24. [Comments](#hth-comments)
 25. [getDataFromEndpoint](#getdatafromendpoint)
@@ -296,13 +296,6 @@ This section provides information about the controls that can be used within the
 2. Button - Button you can click
 3. Edit - Will crete a place to enter text
 4. Pictire - Will display a Picture. Pictures can be encoded as base64 in the HTML file, eliminating the need for the original picture file.
-You must add the v option this for Pictures to work like this:
-
-```ahk
-Gui, Show, w500 h500
-Gui, Add, Picture, x10 y10 w300 h300 vImage1, C:\path to your image\image.jpg
-```
-
 
 ### Examples <a id="gui-examples"></a>
 
@@ -396,6 +389,88 @@ MsgBox, You clicked on %A_GuiControl%
 Return
 ```
 
+Example 4
+
+```ahk
+; Show the GUI window with specified width and height
+Gui, Show, w250 h300
+
+; Create an empty string for initializing edit controls
+nothing := ""
+
+; Create GUI window
+Gui, Add, Text, x20 y20 w210 h30, Enter two numbers:
+Gui, Add, Edit, x20 y50 w210 h30 gNum1 vNum1, %nothing%
+Gui, Add, Edit, x20 y90 w210 h30 gNum2 vNum2, %nothing%
+Gui, Add, Button, x20 y130 w100 h30 gAdd, Add
+Gui, Add, Button, x130 y130 w100 h30 gSubtract, Subtract
+Gui, Add, Button, x20 y170 w100 h30 gMultiply, Multiply
+Gui, Add, Button, x130 y170 w100 h30 gDivide, Divide
+Gui, Add, Text, x20 y220 w210 h30 vResultText, %nothing%
+return
+
+; Label to handle text input in Num1 edit control
+Num1:
+Num1 := A_GuiControl
+Return
+
+; Label to handle text input in Num2 edit control
+Num2:
+Num2 := A_GuiControl
+Return
+
+; Define functions to handle button click events
+
+; Addition function
+Add:
+    ; Perform addition operation
+    Result := ParseInt(Num1) + ParseInt(Num2)
+    ; Format the result message
+    Result := "Result: " . Result
+    ; Update the text of ResultText control with the result
+    GuiControl, Text, ResultText, %Result%
+Return
+
+; Subtraction function
+Subtract:
+    ; Perform subtraction operation
+    Result := ParseInt(Num1) - ParseInt(Num2)
+    ; Format the result message
+    Result := "Result: " . Result
+    ; Update the text of ResultText control with the result
+    GuiControl, Text, ResultText, %Result%
+Return
+
+; Multiplication function
+Multiply:
+    ; Perform multiplication operation
+    Result := ParseInt(Num1) * ParseInt(Num2)
+    ; Format the result message
+    Result := "Result: " . Result
+    ; Update the text of ResultText control with the result
+    GuiControl, Text, ResultText, %Result%
+Return
+
+; Division function
+Divide:
+    ; Check if Num2 is not zero to avoid division by zero error
+    if (Num2 != 0)
+    {
+        ; Perform division operation
+        Result := ParseInt(Num1) / ParseInt(Num2)
+        ; Format the result message
+        Result := "Result: " . Result
+        ; Update the text of ResultText control with the result
+        GuiControl, Text, ResultText, %Result%
+    }
+    else
+    {
+        ; Display error message if Num2 is zero
+        GuiControl, Text, ResultText, Cannot divide by zero
+    }
+Return
+```
+
 ---
 
 ### GuiControl <a id="guicontrol"></a>
@@ -422,7 +497,6 @@ GuiControl, Action, ControlID, Param1, Param2, Param3, Param4
   - `Enable`: Enable the control.
   - `Disable`: Disable the control.
   - `Font`: Set the font size or color of the control.
-
 
 - `ControlID`: The unique identifier of the GUI control to be manipulated.
 
@@ -1895,9 +1969,16 @@ This example demonstrates how to define and iterate over an array in HTH, handli
 
 ---
 
-### Run <a id="run"></a>
+### Run and Reload <a id="run-and-reload"></a>
 
 [Go back](#features)
+
+1. [Run](#run)
+2. [Reload](#reload)
+
+### Run <a id="run"></a>
+
+[Go back](#run-and-reload)
 
 The `Run` feature in HeavenToHell (HTH) enables developers to open specific websites directly from their scripts. This functionality is particularly useful for automating tasks that involve interacting with web pages.
 
@@ -1947,6 +2028,40 @@ In this example, the `Run` function is used to launch the example.com website by
 - Ensure that the target URL or path provided to the `Run` function is valid and accessible.
 
 The `Run` feature in HeavenToHell (HTH) offers a straightforward way to launch websites directly from scripts, providing developers with greater flexibility and automation capabilities. The `Run` function simplifies the process of launching websites from within HTH scripts.
+
+### Reload <a id="reload"></a>
+
+[Go back](#run-and-reload)
+
+The `Reload` feature in HeavenToHell (HTH) allows developers to reload the currently active webpage directly from their scripts. This functionality is particularly useful for refreshing content dynamically without manually refreshing the page.
+
+#### Syntax:
+
+```ahk
+Reload
+```
+
+#### Examples:
+
+```ahk
+; Reload the currently active webpage
+Reload
+```
+
+#### Usage:
+
+To reload a currently active webpage, simply use the `Reload` command without specifying a target.
+
+```ahk
+; Reload the currently active webpage
+Reload
+```
+
+This command will refresh the content of the webpage, allowing developers to update information dynamically.
+
+#### Note:
+
+- The `Reload` command is used to refresh the content of the currently active webpage, providing developers with the capability to update information dynamically without manual intervention.
 
 ---
 
@@ -2005,6 +2120,7 @@ The `#Include` directive in HeavenToHell (HTH) provides a convenient and efficie
 [Go back](#features)
 
 In HeavenToHell (HTH), comments play a vital role in enhancing code readability and providing additional context for developers.
+
 #### Syntax:
 
 ```ahk
@@ -2685,6 +2801,7 @@ MsgBox, The character corresponding to ASCII code 65 is %character%
 ```
 
 ---
+
 ### InStr <a id="instr"></a>
 
 [Go back](#build-in-functions)
@@ -2717,7 +2834,7 @@ if (InStr(var1, "World"))
 }
 ```
 
---- 
+---
 
 ### RegExMatch <a id="regexmatch"></a>
 
