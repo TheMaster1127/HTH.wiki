@@ -3971,15 +3971,16 @@ A collection of Build-in Function available in HTH.
 1. [Chr](#chr)
 2. [InStr](#instr)
 3. [RegExMatch](#regexmatch)
-4. [GetKeyState](#getkeystate)
-5. [StrLen](#strlen)
-6. [SubStr](#substr)
-7. [Trim](#trim)
-8. [StrReplace](#strreplace)
-9. [Mod](#mod)
-10. [Asc](#asc)
-11. [ParseInt](#parseint)
-12. [StrLower](#strlower)
+4. [RegExReplace](#regexreplace)
+5. [GetKeyState](#getkeystate)
+6. [StrLen](#strlen)
+7. [SubStr](#substr)
+8. [Trim](#trim)
+9. [StrReplace](#strreplace)
+10. [Mod](#mod)
+11. [Asc](#asc)
+12. [ParseInt](#parseint)
+13. [StrLower](#strlower)
 
 ---
 
@@ -4070,12 +4071,33 @@ result := RegExMatch(subject, regexPattern, outputArray)
 
 - Returns the position of the match within the string. If outputArray is provided, it also stores the position and length of the match in the specified array.
 
-#### Example:
+### Example
 
 ```ahk
-matchPosition := RegExMatch("Hello World", "World", matchArray)
-MsgBox, The position of the match is %matchPosition%
+; Example
+input := "Hello World"
+regex := "World"
+matchPosition := RegExMatch(input, regex)
+if (matchPosition > 0)
+{
+    MsgBox, Found '%regex%' at position %matchPosition%
+}
+else
+{
+    MsgBox, No match found.
+}
 ```
+
+- **Explanation:** 
+  - **`input := "Hello World"`**: Defines a string `input` containing "Hello World".
+  - **`regex := "World"`**: Specifies a regular expression pattern to search for the substring "World".
+  - **`matchPosition := RegExMatch(input, regex)`**: Calls the `RegExMatch` function to find the position of the substring defined by `regex` within `input`.
+  - **`if (matchPosition > 0)`**: Checks if a match was found (`matchPosition` greater than 0).
+  - **`MsgBox, Found '%regex%' at position %matchPosition%`**: Displays a message box indicating the position where the match was found if `regex` matches `input`.
+  - **`else`**: Executes if no match is found, displaying "No match found."
+
+
+These examples demonstrate the usage of the `RegExMatch` function in HTH, using the provided implementation to perform regex matches and handle output as specified. Each example illustrates different scenarios where `RegExMatch` is used to find matches within strings using regular expressions in HTH.
 
 ---
 
@@ -4088,7 +4110,7 @@ MsgBox, The position of the match is %matchPosition%
 #### Syntax:
 
 ```ahk
-result := RegExReplace(subject, regexPattern, replacement [, outputVar, maxSubstitutions])
+result := RegExReplace(subject, regexPattern, replacement)
 ```
 
 #### Parameters:
@@ -4096,8 +4118,7 @@ result := RegExReplace(subject, regexPattern, replacement [, outputVar, maxSubst
 - _subject_: The string in which to search for replacements using the regular expression pattern.
 - _regexPattern_: The regular expression pattern to search for within the string.
 - _replacement_: The replacement string to substitute in place of matches found.
-- _outputVar_: (Optional) A variable to store the modified string after replacements.
-- _maxSubstitutions_: (Optional) The maximum number of replacements to perform. If omitted, all matches are replaced.
+
 
 #### Return Value:
 
@@ -4114,8 +4135,8 @@ MsgBox, %modifiedString%
 
 ```ahk
 original := "The quick brown fox jumps over the lazy dog."
-modified := RegExReplace(original, "\\b\w{4}\\b", "****")
-MsgBox, Original: %original%`nModified: %modified%
+modified := RegExReplace(original, "\\b\\w{4}\\b", "****")
+MsgBox, Original: %original% Modified: %modified%
 ```
 
 #### Example 3:
@@ -4123,7 +4144,7 @@ MsgBox, Original: %original%`nModified: %modified%
 ```ahk
 original := "123-456-7890"
 formatted := RegExReplace(original, "(\\d{3})-(\\d{3})-(\\d{4})", "($1) $2-$3")
-MsgBox, Original: %original%`nFormatted: %formatted%
+MsgBox, Original: %original% Formatted: %formatted%
 ```
 
 In these examples:
