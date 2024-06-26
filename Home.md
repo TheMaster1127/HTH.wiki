@@ -4079,6 +4079,62 @@ MsgBox, The position of the match is %matchPosition%
 
 ---
 
+### RegExReplace <a id="regexreplace"></a>
+
+[Go back](#build-in-functions)
+
+**RegExReplace**: Searches for and replaces occurrences of a regular expression pattern within a string.
+
+#### Syntax:
+
+```ahk
+result := RegExReplace(subject, regexPattern, replacement [, outputVar, maxSubstitutions])
+```
+
+#### Parameters:
+
+- _subject_: The string in which to search for replacements using the regular expression pattern.
+- _regexPattern_: The regular expression pattern to search for within the string.
+- _replacement_: The replacement string to substitute in place of matches found.
+- _outputVar_: (Optional) A variable to store the modified string after replacements.
+- _maxSubstitutions_: (Optional) The maximum number of replacements to perform. If omitted, all matches are replaced.
+
+#### Return Value:
+
+- Returns the modified string with replacements performed. If _outputVar_ is provided, the modified string is stored in _outputVar_.
+
+#### Example 1:
+
+```ahk
+modifiedString := RegExReplace("Hello World", "World", "Universe")
+MsgBox, %modifiedString%
+```
+
+#### Example 2:
+
+```ahk
+original := "The quick brown fox jumps over the lazy dog."
+modified := RegExReplace(original, "\\b\w{4}\\b", "****")
+MsgBox, Original: %original%`nModified: %modified%
+```
+
+#### Example 3:
+
+```ahk
+original := "123-456-7890"
+formatted := RegExReplace(original, "(\\d{3})-(\\d{3})-(\\d{4})", "($1) $2-$3")
+MsgBox, Original: %original%`nFormatted: %formatted%
+```
+
+In these examples:
+- Example 1 replaces "World" with "Universe" in the string "Hello World".
+- Example 2 replaces all 4-letter words with "****" in a given string.
+- Example 3 formats a phone number from "123-456-7890" to "(123) 456-7890" using capturing groups and replacement patterns.
+
+Each example demonstrates different uses of the `RegExReplace` function to manipulate strings based on regular expression patterns.
+
+---
+
 ### GetKeyState <a id="getkeystate"></a>
 
 [Go back](#build-in-functions)
